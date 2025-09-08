@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="ArcProgressView">
+        <attr name="arcStrokeWidth" format="dimension"/>
+        <attr name="arcBackgroundColor" format="color"/>
+        <attr name="arcProgressColor" format="color"/>
+        <attr name="arcTextColor" format="color"/>
+        <attr name="arcTextSize" format="dimension"/>
+        <attr name="arcShowText" format="boolean"/>
+        <attr name="arcBorderColor" format="color"/>
+        <attr name="arcBorderWidth" format="dimension"/>
+        <attr name="arcCornerRadius" format="dimension"/>
+    </declare-styleable>
+</resources>

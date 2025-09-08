@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.home.HomeFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:contentDescription="benefits image"
+            android:scaleType="fitXY"
+            android:src="@drawable/banner" />
+
+        <!-- Accesos directos -->
+
+        <LinearLayout
+            android:layout_width="328dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="0dp"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            >
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/consumption_details"
+                android:fontFamily="sans-serif"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/gray_dark" />
+
+            <TextView
+                android:id="@+id/textCutDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="@string/cut_date"
+                android:fontFamily="sans-serif"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary" />
+
+            <!-- saldo y datos -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:orientation="horizontal"
+
+                >
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="134dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:cardElevation="0dp"
+
+                    >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/border_gray"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="0dp"
+                        android:radius="16dp"
+                        app:cardCornerRadius="16dp">
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:text="@string/balance_title"
+                            android:fontFamily="sans-serif"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:id="@+id/textBalanceRemaining"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:text="@string/balance_remaining"
+                            android:fontFamily="sans-serif"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+
+                        <com.example.pruebaapp.ui.custom.ArcProgressView
+                            android:id="@+id/arcProgressBalance"
+                            android:layout_width="120dp"
+                            android:layout_marginBottom="-80dp"
+                            android:layout_height="84dp"
+                            android:paddingBottom="28dp"
+                            app:arcBackgroundColor="#E8E8E8"
+                            app:arcCornerRadius="12dp"
+                            app:arcProgressColor="@color/teal_700"
+                            app:arcShowText="true"
+                            app:arcStrokeWidth="8dp"
+                            app:arcTextColor="@android:color/black"
+                            app:arcTextSize="18sp" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Card Datos -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="134dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/border_gray"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:radius="16dp"
+                        android:padding="8dp"
+                        app:cardCornerRadius="16dp">
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:text="@string/data_title"
+                            android:fontFamily="sans-serif"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:id="@+id/textDataRemaining"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:text="@string/data_remaining"
+                            android:fontFamily="sans-serif"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+
+                        <!--                        <com.example.pruebaapp.ui.custom.ArcProgressView-->
+                        <!--                           -->
+                        <!--                            android:layout_width="120dp"-->
+                        <!--                            android:layout_height="80dp"-->
+                        <!--                            android:layout_gravity="center_horizontal"-->
+                        <!--                            android:layout_marginBottom="8dp"-->
+                        <!--                            android:padding="8dp" />-->
+
+                        <com.example.pruebaapp.ui.custom.ArcProgressView
+                            android:id="@+id/arcProgressData"
+                            android:layout_width="match_parent"
+                            android:layout_marginBottom="-80dp"
+                            android:layout_height="54dp"
+                            android:padding="0dp"
+                            app:arcBackgroundColor="#E8E8E8"
+                            app:arcCornerRadius="12dp"
+                            app:arcProgressColor="@color/teal_700"
+                            app:arcShowText="true"
+                            app:arcStrokeWidth="8dp"
+                            app:arcTextColor="@android:color/black"
+                            app:arcTextSize="0sp" />
+
+                        <!-- TextViews  -->
+                        <TextView
+                            android:id="@+id/textDataAmount"
+                            android:layout_marginBottom="0dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 MB"
+                            android:fontFamily="sans-serif"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+                        <TextView
+                            android:id="@+id/textDataTotal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="33dp"
+                            android:layout_marginBottom="-80dp"
+                            android:text="de 0 MB"
+                            android:fontFamily="sans-serif"
+                            android:textSize="10sp"
+                            android:textColor="@color/text_secondary" />
+
+
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="@string/direct_access"
+                android:fontFamily="sans-serif"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/gray_dark" />
+
+            <!-- Primera fila de accesos directos -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal">
+
+                <!-- Planes -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardPlanes"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/border_gray"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:radius="16dp"
+                        app:cardCornerRadius="16dp">
+
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/rounded_bg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+
+                                android:background="#E6F5FD"
+                                android:contentDescription="Planes icon"
+                                android:src="@drawable/card" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/plans_title"
+                            android:fontFamily="sans-serif"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/plans_subtitle"
+                            android:fontFamily="sans-serif"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Contáctanos -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardContactanos"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/border_gray"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:radius="16dp"
+                        app:cardCornerRadius="16dp">
+
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/rounded_bg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Contact icon"
+                                android:src="@drawable/contactanos" />
+
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/contact_title"
+                            android:fontFamily="sans-serif"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/contact_subtitle"
+                            android:fontFamily="sans-serif"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <!-- Segunda fila de accesos directos -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Tienda -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardTienda"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/border_gray"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:radius="16dp"
+                        app:cardCornerRadius="16dp">
+
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/rounded_bg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Store icon"
+                                android:src="@drawable/ic_phone" />
+
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/store_title"
+                            android:fontFamily="sans-serif"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/store_subtitle"
+                            android:fontFamily="sans-serif"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Club Movistar -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardClub"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/border_gray"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:radius="16dp"
+                        app:cardCornerRadius="16dp">
+
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/rounded_bg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Club icon"
+                                android:src="@drawable/club" />
+
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/club_title"
+                            android:fontFamily="sans-serif"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/club_subtitle"
+                            android:fontFamily="sans-serif"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+</ScrollView>

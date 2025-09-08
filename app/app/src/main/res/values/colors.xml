@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores del tema principal -->
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Colores de la interfaz -->
+    <color name="blue_primary">#2196F3</color>
+    <color name="blue_status_bar">#019BEF</color>
+    <color name="gray_dark">#313235</color>
+    <color name="text_secondary">#666666</color>
+    
+    <!-- Colores para arcos de progreso -->
+    <color name="progress_balance">#FF5CB615</color>
+    <color name="progress_data">#FF019DF4</color>
+    
+    <!-- Colores adicionales para estados -->
+    <color name="red">#FF0000</color>
+    <color name="orange">#FFA500</color>
+</resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Movistar App</string>
+    
+    <!-- Mensajes de error -->
+    <string name="error_network">Error de conexión. Verifica tu internet.</string>
+    <string name="error_server">Error del servidor. Intenta más tarde.</string>
+    <string name="error_validation">Error en %1$s: %2$s</string>
+    <string name="error_cache">Error de caché en %1$s</string>
+    <string name="error_unknown">Error desconocido</string>
+    <string name="error_timeout">Tiempo de espera agotado</string>
+    <string name="error_unauthorized">No autorizado</string>
+    <string name="error_forbidden">Acceso denegado</string>
+    <string name="error_not_found">Recurso no encontrado</string>
+    <string name="error_conflict">Conflicto de datos</string>
+    <string name="error_too_many_requests">Demasiadas solicitudes</string>
+    
+    <!-- Mensajes de éxito -->
+    <string name="success_data_loaded">Datos cargados exitosamente</string>
+    <string name="success_data_saved">Datos guardados exitosamente</string>
+    <string name="success_operation_completed">Operación completada</string>
+    
+    <!-- Mensajes de información -->
+    <string name="info_loading">Cargando...</string>
+    <string name="info_no_data">No hay datos disponibles</string>
+    <string name="info_offline_mode">Modo offline activado</string>
+    <string name="info_data_outdated">Los datos pueden estar desactualizados</string>
+    
+    <!-- Mensajes de validación -->
+    <string name="validation_required">Este campo es requerido</string>
+    <string name="validation_email">Email inválido</string>
+    <string name="validation_phone">Número de teléfono inválido</string>
+    <string name="validation_min_length">Mínimo %1$d caracteres</string>
+    <string name="validation_max_length">Máximo %1$d caracteres</string>
+    
+    <!-- Mensajes de UI -->
+    <string name="retry">Reintentar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">Aceptar</string>
+    <string name="close">Cerrar</string>
+    <string name="refresh">Actualizar</string>
+    <string name="loading">Cargando...</string>
+    <string name="error">Error</string>
+    <string name="success">Éxito</string>
+    <string name="warning">Advertencia</string>
+    <string name="info">Información</string>
+    
+    <!-- Strings para Fragment Home -->
+    <string name="consumption_details">Detalles de Consumo</string>
+    <string name="cut_date">Fecha de Corte</string>
+    <string name="balance_title">Saldo</string>
+    <string name="balance_remaining">Saldo Restante</string>
+    <string name="data_title">Datos</string>
+    <string name="data_remaining">Datos Restantes</string>
+    <string name="direct_access">Acceso Directo</string>
+    <string name="plans_title">Planes</string>
+    <string name="plans_subtitle">Conoce nuestros planes</string>
+    <string name="contact_title">Contacto</string>
+    <string name="contact_subtitle">Atención al cliente</string>
+    <string name="store_title">Tienda</string>
+    <string name="store_subtitle">Encuentra nuestras tiendas</string>
+    <string name="club_title">Club Movistar</string>
+    <string name="club_subtitle">Únete a nuestro club</string>
+    
+    <!-- Strings para Menú -->
+    <string name="action_settings">Configuración</string>
+    <string name="menu_home">Inicio</string>
+    
+    <!-- Strings adicionales para la aplicación -->
+    <string name="welcome_message">¡Bienvenido a Movistar!</string>
+    <string name="user_info">Información del Usuario</string>
+    <string name="line_info">Información de Línea</string>
+    <string name="balance_info">Información de Saldo</string>
+    <string name="data_info">Información de Datos</string>
+    <string name="recharge">Recargar</string>
+    <string name="history">Historial</string>
+    <string name="services">Servicios</string>
+    <string name="support">Soporte</string>
+    <string name="about">Acerca de</string>
+    <string name="version">Versión</string>
+    <string name="privacy_policy">Política de Privacidad</string>
+    <string name="terms_conditions">Términos y Condiciones</string>
+    
+    <!-- Strings para estados -->
+    <string name="active">Activo</string>
+    <string name="inactive">Inactivo</string>
+    <string name="expired">Expirado</string>
+    <string name="pending">Pendiente</string>
+    <string name="processing">Procesando</string>
+    <string name="completed">Completado</string>
+    <string name="failed">Fallido</string>
+    
+    <!-- Strings para plataformas -->
+    <string name="prepaid">Prepago</string>
+    <string name="postpaid">Postpago</string>
+    <string name="movistar">Movistar</string>
+    
+    <!-- Strings para unidades -->
+    <string name="currency_symbol">Bs.</string>
+    <string name="mb_unit">MB</string>
+    <string name="gb_unit">GB</string>
+    <string name="minutes_unit">min</string>
+    <string name="sms_unit">SMS</string>
+    
+    <!-- Strings para fechas -->
+    <string name="today">Hoy</string>
+    <string name="yesterday">Ayer</string>
+    <string name="tomorrow">Mañana</string>
+    <string name="days_remaining">días restantes</string>
+    <string name="hours_remaining">horas restantes</string>
+    <string name="minutes_remaining">minutos restantes</string>
+    
+    <!-- Strings para navegación -->
+    <string name="back">Atrás</string>
+    <string name="next">Siguiente</string>
+    <string name="finish">Finalizar</string>
+    <string name="skip">Omitir</string>
+    <string name="continue_text">Continuar</string>
+    
+    <!-- Strings para formularios -->
+    <string name="name">Nombre</string>
+    <string name="email">Email</string>
+    <string name="phone">Teléfono</string>
+    <string name="password">Contraseña</string>
+    <string name="confirm_password">Confirmar Contraseña</string>
+    <string name="save">Guardar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Eliminar</string>
+    <string name="search">Buscar</string>
+    <string name="filter">Filtrar</string>
+    <string name="sort">Ordenar</string>
+    
+    <!-- Strings para notificaciones -->
+    <string name="notification_title">Movistar</string>
+    <string name="notification_balance_low">Saldo bajo</string>
+    <string name="notification_data_low">Datos bajos</string>
+    <string name="notification_expiry">Próximo a vencer</string>
+    <string name="notification_recharge_success">Recarga exitosa</string>
+    <string name="notification_recharge_failed">Error en recarga</string>
+</resources>
