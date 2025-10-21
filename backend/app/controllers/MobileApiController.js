@@ -45,7 +45,7 @@ class MobileApiController {
                 include: [
                   {
                     model: Cupo,
-                    as: 'cupo',
+                    as: 'cupos',
                     required: false,
                     attributes: ['id', 'saldo', 'datos', 'fecha_actualizacion'],
                     where: { activo: true },
@@ -72,14 +72,32 @@ class MobileApiController {
               activa: linea.activa,
               fecha_activacion: linea.fecha_activacion,
               cupo:
-                linea.cupo && linea.cupo.length > 0
-                  ? {
-                      id: linea.cupo[0].id,
-                      saldo: parseFloat(linea.cupo[0].saldo),
-                      datos: parseFloat(linea.cupo[0].datos),
-                      fecha_actualizacion: linea.cupo[0].fecha_actualizacion,
-                    }
-                  : null,
+                linea.cupos && linea.cupos.length > 0
+                  ? linea.cupos[0]
+                  : null && linea.cupos && linea.cupos.length > 0
+                    ? linea.cupos[0]
+                    : null.length > 0
+                      ? {
+                          id:
+                            linea.cupos && linea.cupos.length > 0
+                              ? linea.cupos[0]
+                              : null[0].id,
+                          saldo: parseFloat(
+                            linea.cupos && linea.cupos.length > 0
+                              ? linea.cupos[0]
+                              : null[0].saldo
+                          ),
+                          datos: parseFloat(
+                            linea.cupos && linea.cupos.length > 0
+                              ? linea.cupos[0]
+                              : null[0].datos
+                          ),
+                          fecha_actualizacion:
+                            linea.cupos && linea.cupos.length > 0
+                              ? linea.cupos[0]
+                              : null[0].fecha_actualizacion,
+                        }
+                      : null,
             })),
           };
         },
@@ -135,7 +153,7 @@ class MobileApiController {
         include: [
           {
             model: Cupo,
-            as: 'cupo',
+            as: 'cupos',
             required: false,
             attributes: ['id', 'saldo', 'datos', 'fecha_actualizacion'],
           },
@@ -151,14 +169,31 @@ class MobileApiController {
           plataforma: linea.plataforma,
           activa: linea.activa,
           fecha_activacion: linea.fecha_activacion,
-          cupo: linea.cupo
-            ? {
-                id: linea.cupo.id,
-                saldo: parseFloat(linea.cupo.saldo),
-                datos: parseFloat(linea.cupo.datos),
-                fecha_actualizacion: linea.cupo.fecha_actualizacion,
-              }
-            : null,
+          cupo:
+            linea.cupos && linea.cupos.length > 0
+              ? linea.cupos[0]
+              : null
+                ? {
+                    id:
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.id,
+                    saldo: parseFloat(
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.saldo
+                    ),
+                    datos: parseFloat(
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.datos
+                    ),
+                    fecha_actualizacion:
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.fecha_actualizacion,
+                  }
+                : null,
         })),
       });
     } catch (error) {
@@ -470,14 +505,12 @@ class MobileApiController {
         id: usuario.id,
         nombre: usuario.nombre,
         mail: usuario.mail,
-        numero_movil: usuario.numero_movil,
-        operadora: usuario.getOperadora(),
         cupo_activo:
-          usuario.cupos.length > 0
+          usuario.cupos && usuario.cupos.length > 0
             ? {
                 saldo: parseFloat(usuario.cupos[0].saldo),
                 datos: parseFloat(usuario.cupos[0].datos),
-                plataforma: usuario.cupos[0].plataforma,
+                plataforma: usuario.cupos[0].linea_tipo || null,
                 estado: usuario.cupos[0].getEstado(),
               }
             : null,
@@ -972,7 +1005,7 @@ class MobileApiController {
         include: [
           {
             model: Cupo,
-            as: 'cupo',
+            as: 'cupos',
             required: false,
             attributes: ['id', 'saldo', 'datos', 'fecha_actualizacion'],
           },
@@ -995,14 +1028,31 @@ class MobileApiController {
           plataforma: linea.plataforma,
           activa: linea.activa,
           fecha_activacion: linea.fecha_activacion,
-          cupo: linea.cupo
-            ? {
-                id: linea.cupo.id,
-                saldo: parseFloat(linea.cupo.saldo),
-                datos: parseFloat(linea.cupo.datos),
-                fecha_actualizacion: linea.cupo.fecha_actualizacion,
-              }
-            : null,
+          cupo:
+            linea.cupos && linea.cupos.length > 0
+              ? linea.cupos[0]
+              : null
+                ? {
+                    id:
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.id,
+                    saldo: parseFloat(
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.saldo
+                    ),
+                    datos: parseFloat(
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.datos
+                    ),
+                    fecha_actualizacion:
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.fecha_actualizacion,
+                  }
+                : null,
         },
       });
     } catch (error) {
@@ -1031,7 +1081,7 @@ class MobileApiController {
         include: [
           {
             model: Cupo,
-            as: 'cupo',
+            as: 'cupos',
             required: false,
             attributes: ['id', 'saldo', 'datos', 'fecha_actualizacion'],
           },
@@ -1054,14 +1104,31 @@ class MobileApiController {
           plataforma: linea.plataforma,
           activa: linea.activa,
           fecha_activacion: linea.fecha_activacion,
-          cupo: linea.cupo
-            ? {
-                id: linea.cupo.id,
-                saldo: parseFloat(linea.cupo.saldo),
-                datos: parseFloat(linea.cupo.datos),
-                fecha_actualizacion: linea.cupo.fecha_actualizacion,
-              }
-            : null,
+          cupo:
+            linea.cupos && linea.cupos.length > 0
+              ? linea.cupos[0]
+              : null
+                ? {
+                    id:
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.id,
+                    saldo: parseFloat(
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.saldo
+                    ),
+                    datos: parseFloat(
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.datos
+                    ),
+                    fecha_actualizacion:
+                      linea.cupos && linea.cupos.length > 0
+                        ? linea.cupos[0]
+                        : null.fecha_actualizacion,
+                  }
+                : null,
         },
       });
     } catch (error) {

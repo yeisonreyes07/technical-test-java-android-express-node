@@ -1,22 +1,20 @@
 /**
  * @swagger
- * /api/mobile/usuarios/{numero_movil}:
+ * /api/mobile/usuarios/{id}:
  *   get:
  *     tags:
  *       - Usuarios
- *     summary: Obtener usuario por número móvil
+ *     summary: Obtener usuario por ID
  *     description: |
- *       Obtiene la información completa de un usuario incluyendo su cupo activo.
- *       También actualiza la última conexión del usuario.
+ *       Obtiene la información del usuario y sus líneas (prepago/postpago) con cupo activo.
  *     parameters:
- *       - name: numero_movil
+ *       - name: id
  *         in: path
  *         required: true
- *         description: Número móvil Movistar (0414 o 0424 + 7 dígitos)
+ *         description: ID del usuario
  *         schema:
- *           type: string
- *           pattern: '^0(414|424)[0-9]{7}$'
- *           example: "04241234567"
+ *           type: integer
+ *           example: 1
  *     responses:
  *       200:
  *         description: Usuario encontrado exitosamente
@@ -28,29 +26,34 @@
  *                 - type: object
  *                   properties:
  *                     data:
- *                       $ref: '#/components/schemas/UsuarioCompleto'
+ *                       $ref: '#/components/schemas/UsuarioConLineas'
  *             example:
  *               success: true
  *               data:
- *                 usuario:
- *                   id: 1
- *                   nombre: "Carlos Rodríguez"
- *                   mail: "carlos.rodriguez@gmail.com"
- *                   numero_movil: "04241234567"
- *                   operadora: "Movistar"
- *                   fecha_registro: "2025-08-05T14:37:05.000Z"
- *                   ultima_conexion: "2025-09-04T15:30:00.000Z"
- *                 cupo_activo:
- *                   id: 1
- *                   saldo: 15.5
- *                   saldo_formateado: "Bs. 15.50"
- *                   datos: 1024
- *                   datos_formateados: "1.00 GB"
- *                   plataforma: "prepago"
- *                   fecha_recarga: "2025-09-01T14:37:05.000Z"
- *                   fecha_vencimiento: "2025-10-01"
- *                   estado: "Vigente"
- *                   dias_para_vencer: 27
+ *                 id: 1
+ *                 nombre: "Carlos Rodríguez"
+ *                 mail: "carlos.rodriguez@gmail.com"
+ *                 lineas:
+ *                   - id: 1
+ *                     numero_movil: "04241234567"
+ *                     plataforma: "prepago"
+ *                     activa: true
+ *                     fecha_activacion: "2024-02-01T09:15:00.000Z"
+ *                     cupo:
+ *                       id: 1
+ *                       saldo: 15.50
+ *                       datos: 2.5
+ *                       fecha_actualizacion: "2024-04-01T10:00:00.000Z"
+ *                   - id: 2
+ *                     numero_movil: "04141234567"
+ *                     plataforma: "postpago"
+ *                     activa: true
+ *                     fecha_activacion: "2024-02-01T09:15:00.000Z"
+ *                     cupo:
+ *                       id: 2
+ *                       saldo: 25.00
+ *                       datos: 5.0
+ *                       fecha_actualizacion: "2024-04-01T10:00:00.000Z"
  *       400:
  *         $ref: '#/components/responses/BadRequest'
  *       404:
@@ -78,7 +81,8 @@
  *           example:
  *             nombre: "María García"
  *             mail: "maria.garcia@gmail.com"
- *             numero_movil: "04141234567"
+ *             numero_prepago: "04241234568"
+ *             numero_postpago: "04141234568"
  *     responses:
  *       201:
  *         description: Usuario registrado exitosamente
@@ -90,7 +94,7 @@
  *                 - type: object
  *                   properties:
  *                     data:
- *                       $ref: '#/components/schemas/Usuario'
+ *                       $ref: '#/components/schemas/UsuarioConLineas'
  *             example:
  *               success: true
  *               message: "Usuario registrado exitosamente"
@@ -98,8 +102,19 @@
  *                 id: 8
  *                 nombre: "María García"
  *                 mail: "maria.garcia@gmail.com"
- *                 numero_movil: "04141234567"
- *                 operadora: "Movistar"
+ *                 lineas:
+ *                   - id: 21
+ *                     numero_movil: "04241234568"
+ *                     plataforma: "prepago"
+ *                     activa: true
+ *                     fecha_activacion: "2024-10-21T17:30:00.000Z"
+ *                     cupo: null
+ *                   - id: 22
+ *                     numero_movil: "04141234568"
+ *                     plataforma: "postpago"
+ *                     activa: true
+ *                     fecha_activacion: "2024-10-21T17:30:00.000Z"
+ *                     cupo: null
  *       400:
  *         description: Error de validación
  *         content:
@@ -166,21 +181,7 @@
  *                       type: array
  *                       items:
  *                         allOf:
- *                           - $ref: '#/components/schemas/Usuario'
- *                           - type: object
- *                             properties:
- *                               cupo_activo:
- *                                 type: object
- *                                 nullable: true
- *                                 properties:
- *                                   saldo:
- *                                     type: number
- *                                   datos:
- *                                     type: number
- *                                   plataforma:
- *                                     type: string
- *                                   estado:
- *                                     type: string
+ *                           - $ref: '#/components/schemas/UsuarioConLineas'
  *                     total_encontrados:
  *                       type: integer
  *             example:
@@ -189,13 +190,27 @@
  *                 - id: 1
  *                   nombre: "Carlos Rodríguez"
  *                   mail: "carlos.rodriguez@gmail.com"
- *                   numero_movil: "04241234567"
- *                   operadora: "Movistar"
- *                   cupo_activo:
- *                     saldo: 15.5
- *                     datos: 1024
- *                     plataforma: "prepago"
- *                     estado: "Vigente"
+ *                   lineas:
+ *                     - id: 1
+ *                       numero_movil: "04241234567"
+ *                       plataforma: "prepago"
+ *                       activa: true
+ *                       fecha_activacion: "2024-02-01T09:15:00.000Z"
+ *                       cupo:
+ *                         id: 1
+ *                         saldo: 15.50
+ *                         datos: 2.5
+ *                         fecha_actualizacion: "2024-04-01T10:00:00.000Z"
+ *                     - id: 2
+ *                       numero_movil: "04141234567"
+ *                       plataforma: "postpago"
+ *                       activa: true
+ *                       fecha_activacion: "2024-02-01T09:15:00.000Z"
+ *                       cupo:
+ *                         id: 2
+ *                         saldo: 25.00
+ *                         datos: 5.0
+ *                         fecha_actualizacion: "2024-04-01T10:00:00.000Z"
  *               total_encontrados: 1
  *       500:
  *         $ref: '#/components/responses/InternalServerError'

@@ -162,7 +162,7 @@ UsuarioMovil.buscarPorIdConLineas = function (id) {
         include: [
           {
             model: Cupo,
-            as: 'cupo',
+            as: 'cupos',
             required: false,
             where: { activo: true },
             order: [['fecha_actualizacion', 'DESC']],

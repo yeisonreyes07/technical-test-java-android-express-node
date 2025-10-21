@@ -16,18 +16,30 @@
  *             example:
  *               success: true
  *               message: "API Móvil funcionando correctamente"
- *               timestamp: "2025-09-04T15:30:00.000Z"
+ *               timestamp: "2025-10-21T17:30:00.000Z"
  *               version: "1.0.0"
+ *               environment: "development"
+ *               database: "connected"
  *               endpoints:
  *                 usuarios:
- *                   "GET /usuarios/:numero_movil": "Obtener usuario por número"
+ *                   "GET /usuarios/{id}": "Obtener usuario por ID con líneas y cupos"
  *                   "POST /usuarios": "Registrar nuevo usuario"
  *                   "GET /usuarios": "Buscar usuarios con filtros"
- *                 cupos:
- *                   "POST /usuarios/:numero_movil/recarga": "Realizar recarga"
- *                   "GET /usuarios/:numero_movil/historial": "Obtener historial"
+ *                 lineas:
+ *                   "GET /usuarios/{id}/lineas": "Obtener todas las líneas del usuario"
+ *                   "GET /usuarios/{id}/lineas/prepago": "Obtener línea prepago con cupo"
+ *                   "GET /usuarios/{id}/lineas/postpago": "Obtener línea postpago con cupo"
+ *                 recargas:
+ *                   "POST /usuarios/{id}/recargar/prepago": "Recargar línea prepago"
+ *                   "POST /usuarios/{id}/recargar/postpago": "Recargar línea postpago"
  *                 estadisticas:
  *                   "GET /estadisticas": "Estadísticas generales"
+ *               features:
+ *                 - "Soporte para líneas prepago y postpago"
+ *                 - "Gestión de cupos por línea"
+ *                 - "Recargas automáticas"
+ *                 - "Cache inteligente"
+ *                 - "Logs detallados"
  *       500:
  *         $ref: '#/components/responses/InternalServerError'
  */

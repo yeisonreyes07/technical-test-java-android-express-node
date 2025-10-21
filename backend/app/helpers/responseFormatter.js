@@ -83,13 +83,18 @@ class ResponseFormatter {
   static formatLinea(linea) {
     if (!linea) return null;
 
+    // Manejar tanto cupo (singular) como cupos (plural) para compatibilidad
+    const cupo =
+      linea.cupo ||
+      (linea.cupos && linea.cupos.length > 0 ? linea.cupos[0] : null);
+
     return {
       id: linea.id,
       numero_movil: linea.numero_movil,
       plataforma: linea.plataforma,
       activa: linea.activa,
       fecha_activacion: linea.fecha_activacion,
-      cupo: this.formatCupo(linea.cupo),
+      cupo: this.formatCupo(cupo),
     };
   }
 

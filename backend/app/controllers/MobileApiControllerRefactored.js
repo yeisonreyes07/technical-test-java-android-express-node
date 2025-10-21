@@ -74,7 +74,7 @@ class MobileApiControllerRefactored {
         include: [
           {
             model: Cupo,
-            as: 'cupo',
+            as: 'cupos',
             required: false,
             where: { activo: true },
             order: [['fecha_actualizacion', 'DESC']],
@@ -281,7 +281,7 @@ class MobileApiControllerRefactored {
           include: [
             {
               model: Cupo,
-              as: 'cupo',
+              as: 'cupos',
               where: { activo: true },
               required: false,
               order: [['fecha_actualizacion', 'DESC']],
@@ -587,7 +587,7 @@ class MobileApiControllerRefactored {
         include: [
           {
             model: Cupo,
-            as: 'cupo',
+            as: 'cupos',
             required: false,
             where: { activo: true },
             order: [['fecha_actualizacion', 'DESC']],
@@ -601,6 +601,13 @@ class MobileApiControllerRefactored {
       const message = linea
         ? 'Línea prepago obtenida exitosamente'
         : 'El usuario no tiene línea prepago registrada';
+
+      // Agregar headers para evitar cache
+      res.set({
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        Pragma: 'no-cache',
+        Expires: '0',
+      });
 
       return ResponseFormatter.success(res, data, message);
     } catch (error) {
@@ -630,7 +637,7 @@ class MobileApiControllerRefactored {
         include: [
           {
             model: Cupo,
-            as: 'cupo',
+            as: 'cupos',
             required: false,
             where: { activo: true },
             order: [['fecha_actualizacion', 'DESC']],
@@ -644,6 +651,13 @@ class MobileApiControllerRefactored {
       const message = linea
         ? 'Línea postpago obtenida exitosamente'
         : 'El usuario no tiene línea postpago registrada';
+
+      // Agregar headers para evitar cache
+      res.set({
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        Pragma: 'no-cache',
+        Expires: '0',
+      });
 
       return ResponseFormatter.success(res, data, message);
     } catch (error) {
