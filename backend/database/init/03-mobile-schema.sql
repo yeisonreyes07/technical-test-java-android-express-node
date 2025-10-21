@@ -16,6 +16,9 @@ CREATE TABLE usuarios_movil (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     mail VARCHAR(255) NOT NULL UNIQUE,
+    activo BOOLEAN NOT NULL DEFAULT TRUE,
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ultima_conexion TIMESTAMP NULL,
     
     -- Validaciones a nivel de base de datos
     CONSTRAINT chk_mail_format 
@@ -51,15 +54,26 @@ CREATE TABLE cupos (
     saldo DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     datos DECIMAL(8,2) NOT NULL DEFAULT 0.00, -- En MB
     fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    fecha_recarga TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_vencimiento TIMESTAMP NULL,
+    activo BOOLEAN NOT NULL DEFAULT TRUE,
+    observaciones TEXT NULL,
+    usuario_id INT NULL,
+    linea_tipo ENUM('prepago', 'postpago') NULL,
     
-    -- Validaciones a nivel de base de datosE
+    -- Validaciones a nivel de base de datos
     CONSTRAINT chk_saldo_positivo CHECK (saldo >= 0),
     CONSTRAINT chk_datos_positivo CHECK (datos >= 0),
     
     -- Clave foránea hacia lineas_movil
     CONSTRAINT fk_cupos_linea 
         FOREIGN KEY (linea_id) REFERENCES lineas_movil(id) 
-        ON UPDATE CASCADE ON DELETE CASCADE
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    
+    -- Clave foránea hacia usuarios_movil
+    CONSTRAINT fk_cupos_usuario 
+        FOREIGN KEY (usuario_id) REFERENCES usuarios_movil(id) 
+        ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Índices para optimización de consultas móviles
@@ -72,6 +86,10 @@ CREATE INDEX idx_lineas_movil_activa ON lineas_movil(activa);
 
 CREATE INDEX idx_cupos_linea ON cupos(linea_id);
 CREATE INDEX idx_cupos_fecha ON cupos(fecha_actualizacion);
+CREATE INDEX idx_cupos_usuario ON cupos(usuario_id);
+CREATE INDEX idx_cupos_vencimiento ON cupos(fecha_vencimiento);
+CREATE INDEX idx_cupos_activo ON cupos(activo);
+CREATE INDEX idx_cupos_linea_tipo ON cupos(linea_tipo);
 
 -- Índice compuesto para consultas frecuentes
 CREATE INDEX idx_lineas_usuario_plataforma ON lineas_movil(usuario_id, plataforma);
